@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One day in Basavanagudi</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#FAF6EE] text-[#163020] min-h-screen antialiased selection:bg-[#2F6A4A] selection:text-[#FAF6EE]">
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- Top Language Toggle -->
+        <div class="flex justify-end mb-6">
+            <button id="lang-toggle" type="button"
+                class="px-4 py-2 rounded-full text-sm font-semibold border border-[#1B4332] bg-[#FAF6EE] text-[#1B4332] hover:bg-[#1B4332] hover:text-[#FAF6EE] transition-colors shadow-sm cursor-pointer">
+                ಕನ್ನಡ
+            </button>
+        </div>
+
+        <!-- Header -->
+        <header class="mb-10 bg-[#1B4332] text-[#FAF6EE] rounded-3xl px-6 py-10 sm:px-10 sm:py-12 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <h1 id="page-title" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
+                    One day in Basavanagudi
+                </h1>
+                <p id="page-subtitle" class="text-lg sm:text-xl text-[#D8E5DC]">
+                    Six places, and a source for each one.
+                </p>
+            </div>
+            <!-- Simple Drawing of Trees -->
+            <div class="shrink-0" aria-hidden="true">
+                <svg class="w-40 h-28 sm:w-52 sm:h-36" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ground line -->
+                    <path d="M10 124H210" stroke="#A7C4B5" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Left tree -->
+                    <rect x="46" y="88" width="8" height="36" rx="4" fill="#D4C5A9"/>
+                    <circle cx="50" cy="68" r="24" fill="#40916C"/>
+                    <circle cx="38" cy="76" r="14" fill="#52B788"/>
+                    <!-- Center tall tree -->
+                    <rect x="104" y="72" width="12" height="52" rx="6" fill="#D4C5A9"/>
+                    <circle cx="110" cy="48" r="32" fill="#2D6A4F"/>
+                    <circle cx="90" cy="62" r="20" fill="#40916C"/>
+                    <circle cx="132" cy="60" r="18" fill="#52B788"/>
+                    <!-- Right tree -->
+                    <rect x="166" y="92" width="8" height="32" rx="4" fill="#D4C5A9"/>
+                    <circle cx="170" cy="74" r="21" fill="#52B788"/>
+                    <circle cx="182" cy="80" r="13" fill="#40916C"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Filter Controls -->
+        <section class="space-y-6 mb-10 bg-[#F3ECE0] p-5 sm:p-6 rounded-2xl shadow-sm border border-[#D8CEBE]">
+            <!-- Control 1: Day Selector -->
+            <div>
+                <label id="day-label" class="block text-sm font-bold text-[#1B4332] mb-3 uppercase tracking-wide">
+                    Which day are you coming?
+                </label>
+                <div id="day-buttons" class="flex flex-wrap gap-2.5" role="group" aria-label="Select day">
+                    <button type="button" data-day="mon-thu" class="day-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#1B4332] text-[#FAF6EE] border-[#1B4332]">
+                        Monday to Thursday
+                    </button>
+                    <button type="button" data-day="fri" class="day-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]">
+                        Friday
+                    </button>
+                    <button type="button" data-day="sat-sun" class="day-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]">
+                        Saturday and Sunday
+                    </button>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr class="border-[#D8CEBE]">
+
+            <!-- Control 2: Category Selector -->
+            <div>
+                <label id="cat-label" class="block text-sm font-bold text-[#1B4332] mb-3 uppercase tracking-wide">
+                    What do you want to see?
+                </label>
+                <div id="category-buttons" class="flex flex-wrap gap-2.5" role="group" aria-label="Select category">
+                    <button type="button" data-category="Everything" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#1B4332] text-[#FAF6EE] border-[#1B4332]">
+                        Everything
+                    </button>
+                    <button type="button" data-category="Food and market" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]">
+                        Food and market
+                    </button>
+                    <button type="button" data-category="Temples" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]">
+                        Temples
+                    </button>
+                    <button type="button" data-category="Parks" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border cursor-pointer bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]">
+                        Parks
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Places Grid Container (3 cards in a row on desktop) -->
+        <main id="places-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Place cards are rendered here by JavaScript -->
+        </main>
+
+        <!-- Footer: How I checked this -->
+        <footer class="mt-14 pt-8 border-t border-[#D8CEBE]">
+            <h2 id="footer-title" class="text-base font-bold text-[#1B4332] mb-2">
+                How I checked this
+            </h2>
+            <p id="footer-text" class="text-sm sm:text-base text-[#2F4F3E] leading-relaxed">
+                I read these pages on 30 December 2026. When I did not find something, I wrote "Not found". I did not guess.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Exact data provided by the user - no extra places, times, prices, photos, or stories.
+        const places = [
+            {
+                number: 1,
+                name: { en: "Vidyarthi Bhavan", kn: "ವಿದ್ಯಾರ್ಥಿ ಭವನ" },
+                category: "Food and market",
+                oneLine: { en: "Begin with a masala dosa.", kn: "ಮಸಾಲೆ ದೋಸೆಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ." },
+                times: {
+                    "mon-thu": { en: "6:30 to 11:30 am, and 2 to 8 pm.", kn: "ಬೆಳಿಗ್ಗೆ 6:30 ರಿಂದ 11:30, ಮತ್ತು ಮಧ್ಯಾಹ್ನ 2 ರಿಂದ ರಾತ್ರಿ 8." },
+                    "fri": { en: "closed.", kn: "ಮುಚ್ಚಲಾಗಿದೆ." },
+                    "sat-sun": { en: "6:30 am to 12 pm, and 2:30 to 8 pm.", kn: "ಬೆಳಿಗ್ಗೆ 6:30 ರಿಂದ ಮಧ್ಯಾಹ್ನ 12, ಮತ್ತು ಮಧ್ಯಾಹ್ನ 2:30 ರಿಂದ ರಾತ್ರಿ 8." }
+                },
+                cost: { en: "masala dosa ₹95, and tax.", kn: "ಮಸಾಲೆ ದೋಸೆ ₹95, ಮತ್ತು ತೆರಿಗೆ." },
+                source: "https://www.vidyarthibhavan.in/contact.html"
+            },
+            {
+                number: 2,
+                name: { en: "Gandhi Bazaar", kn: "ಗಾಂಧಿ ಬಜಾರ್" },
+                category: "Food and market",
+                oneLine: { en: "A busy market street, known for flowers and snacks.", kn: "ಹೂವು ಮತ್ತು ತಿಂಡಿಗಳಿಗೆ ಹೆಸರಾದ ಜನನಿಬಿಡ ಮಾರುಕಟ್ಟೆ ಬೀದಿ." },
+                times: {
+                    "mon-thu": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "fri": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "sat-sun": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." }
+                },
+                cost: { en: "no ticket.", kn: "ಟಿಕೆಟ್ ಇಲ್ಲ." },
+                source: "https://karnatakatourism.org/en/attractions/bugle-rock-park/"
+            },
+            {
+                number: 3,
+                name: { en: "Bugle Rock park", kn: "ಬ್ಯೂಗಲ್ ರಾಕ್ ಉದ್ಯಾನವನ" },
+                category: "Parks",
+                oneLine: { en: "The rock is about 3,000 million years old.", kn: "ಈ ಬಂಡೆ ಸುಮಾರು 3,000 ಮಿಲಿಯನ್ ವರ್ಷಗಳಷ್ಟು ಹಳೆಯದು." },
+                times: {
+                    "mon-thu": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "fri": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "sat-sun": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." }
+                },
+                cost: { en: "about ₹30.", kn: "ಸುಮಾರು ₹30." },
+                source: "https://karnatakatourism.org/en/attractions/bugle-rock-park/"
+            },
+            {
+                number: 4,
+                name: { en: "Dodda Ganapathi temple", kn: "ದೊಡ್ಡ ಗಣಪತಿ ದೇವಾಲಯ" },
+                category: "Temples",
+                oneLine: { en: "A very big Ganesha, 18 feet high.", kn: "18 ಅಡಿ ಎತ್ತರದ ಬಹಳ ದೊಡ್ಡ ಗಣೇಶ." },
+                times: {
+                    "mon-thu": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "fri": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                    "sat-sun": { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." }
+                },
+                cost: { en: "Not found. Ask first.", kn: "ಸಿಗಲಿಲ್ಲ. ಮೊದಲು ಕೇಳಿ." },
+                source: "https://bengaluruurban.nic.in/en/tourism/"
+            },
+            {
+                number: 5,
+                name: { en: "Bull Temple", kn: "ದೊಡ್ಡ ಬಸವಣ್ಣನ ದೇವಾಲಯ (ಬುಲ್ ಟೆಂಪಲ್)" },
+                category: "Temples",
+                oneLine: { en: "A huge Nandi, cut from one rock.", kn: "ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ ಬೃಹತ್ ನಂದಿ." },
+                times: {
+                    "mon-thu": { en: "from 6 am. Go before 1 pm.", kn: "ಬೆಳಿಗ್ಗೆ 6 ರಿಂದ. ಮಧ್ಯಾಹ್ನ 1 ಗಂಟೆಯೊಳಗೆ ಹೋಗಿ." },
+                    "fri": { en: "from 6 am. Go before 1 pm.", kn: "ಬೆಳಿಗ್ಗೆ 6 ರಿಂದ. ಮಧ್ಯಾಹ್ನ 1 ಗಂಟೆಯೊಳಗೆ ಹೋಗಿ." },
+                    "sat-sun": { en: "from 6 am. Go before 1 pm.", kn: "ಬೆಳಿಗ್ಗೆ 6 ರಿಂದ. ಮಧ್ಯಾಹ್ನ 1 ಗಂಟೆಯೊಳಗೆ ಹೋಗಿ." }
+                },
+                cost: { en: "free.", kn: "ಉಚಿತ." },
+                source: "https://karnatakatourism.org/en/attractions/bull-temple/"
+            },
+            {
+                number: 6,
+                name: { en: "Lalbagh garden", kn: "ಲಾಲ್‌ಬಾಗ್ ಉದ್ಯಾನವನ" },
+                category: "Parks",
+                oneLine: { en: "A garden of 240 acres, begun around 1760.", kn: "ಸುಮಾರು 1760 ರಲ್ಲಿ ಪ್ರಾರಂಭವಾದ 240 ಎಕರೆ ಉದ್ಯಾನವನ." },
+                times: {
+                    "mon-thu": { en: "every day, 9 am to 6 pm.", kn: "ಪ್ರತಿದಿನ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 6." },
+                    "fri": { en: "every day, 9 am to 6 pm.", kn: "ಪ್ರತಿದಿನ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 6." },
+                    "sat-sun": { en: "every day, 9 am to 6 pm.", kn: "ಪ್ರತಿದಿನ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 6." }
+                },
+                cost: { en: "₹30. Check at the gate.", kn: "₹30. ಗೇಟ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ." },
+                source: "https://karnatakatourism.org/en/attractions/lalbagh-botanical-garden/"
+            }
+        ];
+
+        // UI text translations
+        const uiText = {
+            en: {
+                langBtn: "ಕನ್ನಡ",
+                docTitle: "One day in Basavanagudi",
+                title: "One day in Basavanagudi",
+                subtitle: "Six places, and a source for each one.",
+                dayLabel: "Which day are you coming?",
+                days: {
+                    "mon-thu": "Monday to Thursday",
+                    "fri": "Friday",
+                    "sat-sun": "Saturday and Sunday"
+                },
+                catLabel: "What do you want to see?",
+                categories: {
+                    "Everything": "Everything",
+                    "Food and market": "Food and market",
+                    "Temples": "Temples",
+                    "Parks": "Parks"
+                },
+                timeLabel: "Time:",
+                costLabel: "Cost:",
+                sourceLabel: "Source",
+                footerTitle: "How I checked this",
+                footerText: 'I read these pages on 30 December 2026. When I did not find something, I wrote "Not found". I did not guess.'
+            },
+            kn: {
+                langBtn: "English",
+                docTitle: "ಬಸವನಗುಡಿಯಲ್ಲಿ ಒಂದು ದಿನ",
+                title: "ಬಸವನಗುಡಿಯಲ್ಲಿ ಒಂದು ದಿನ",
+                subtitle: "ಆರು ಸ್ಥಳಗಳು, ಮತ್ತು ಪ್ರತಿಯೊಂದಕ್ಕೂ ಒಂದು ಮೂಲ.",
+                dayLabel: "ನೀವು ಯಾವ ದಿನ ಬರುತ್ತಿದ್ದೀರಿ?",
+                days: {
+                    "mon-thu": "ಸೋಮವಾರದಿಂದ ಗುರುವಾರ",
+                    "fri": "ಶುಕ್ರವಾರ",
+                    "sat-sun": "ಶನಿವಾರ ಮತ್ತು ಭಾನುವಾರ"
+                },
+                catLabel: "ನೀವು ಏನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?",
+                categories: {
+                    "Everything": "ಎಲ್ಲವೂ",
+                    "Food and market": "ಆಹಾರ ಮತ್ತು ಮಾರುಕಟ್ಟೆ",
+                    "Temples": "ದೇವಾಲಯಗಳು",
+                    "Parks": "ಉದ್ಯಾನವನಗಳು"
+                },
+                timeLabel: "ಸಮಯ:",
+                costLabel: "ವೆಚ್ಚ:",
+                sourceLabel: "ಮೂಲ",
+                footerTitle: "ನಾನು ಇದನ್ನು ಹೇಗೆ ಪರಿಶೀಲಿಸಿದೆ",
+                footerText: 'ನಾನು ಈ ಪುಟಗಳನ್ನು 30 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಓದಿದೆ. ನನಗೆ ಏನಾದರೂ ಸಿಗದಿದ್ದಾಗ, "ಸಿಗಲಿಲ್ಲ" ಎಂದು ಬರೆದಿದ್ದೇನೆ. ನಾನು ಊಹಿಸಲಿಲ್ಲ.'
+            }
+        };
+
+        // Application state
+        let selectedLang = "en";
+        let selectedDay = "mon-thu";
+        let selectedCategory = "Everything";
+
+        // DOM references
+        const container = document.getElementById("places-container");
+        const dayButtons = document.querySelectorAll(".day-btn");
+        const catButtons = document.querySelectorAll(".cat-btn");
+        const langToggleBtn = document.getElementById("lang-toggle");
+
+        // Update static UI text for selected language
+        function updateLanguageUI() {
+            const t = uiText[selectedLang];
+            document.documentElement.lang = selectedLang;
+            document.title = t.docTitle;
+            langToggleBtn.textContent = t.langBtn;
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("page-subtitle").textContent = t.subtitle;
+            document.getElementById("day-label").textContent = t.dayLabel;
+            document.getElementById("cat-label").textContent = t.catLabel;
+            document.getElementById("footer-title").textContent = t.footerTitle;
+            document.getElementById("footer-text").textContent = t.footerText;
+
+            dayButtons.forEach(btn => {
+                const key = btn.getAttribute("data-day");
+                btn.textContent = t.days[key];
+            });
+
+            catButtons.forEach(btn => {
+                const key = btn.getAttribute("data-category");
+                btn.textContent = t.categories[key];
+            });
+        }
+
+        // Update button active styles
+        function updateButtonStyles(buttons, activeAttr, activeValue) {
+            buttons.forEach(btn => {
+                const isActive = btn.getAttribute(activeAttr) === activeValue;
+                if (isActive) {
+                    btn.className = btn.className
+                        .replace(/bg-\[#FAF6EE\]|text-\[#1B4332\]|border-\[#C6B9A3\]|hover:bg-\[#E7DFD1\]/g, "")
+                        .trim() + " bg-[#1B4332] text-[#FAF6EE] border-[#1B4332]";
+                } else {
+                    btn.className = btn.className
+                        .replace(/bg-\[#1B4332\]|text-\[#FAF6EE\]|border-\[#1B4332\]/g, "")
+                        .trim() + " bg-[#FAF6EE] text-[#1B4332] border-[#C6B9A3] hover:bg-[#E7DFD1]";
+                }
+            });
+        }
+
+        // Render the filtered cards in the exact requested order:
+        // name, one line, time, cost, and a link to the source.
+        function renderPlaces() {
+            const t = uiText[selectedLang];
+            const filtered = places.filter(place => {
+                return selectedCategory === "Everything" || place.category === selectedCategory;
+            });
+
+            container.innerHTML = "";
+
+            filtered.forEach(place => {
+                const timeEn = place.times[selectedDay].en;
+                const timeDisplay = place.times[selectedDay][selectedLang];
+                const costDisplay = place.cost[selectedLang];
+
+                const isTimeMissing = timeEn === "Not found. Ask first.";
+                const isClosed = timeEn === "closed.";
+                const isCostMissing = place.cost.en === "Not found. Ask first.";
+
+                const card = document.createElement("article");
+                card.className = "bg-[#FFFCF7] rounded-2xl p-6 shadow-sm border border-[#D8CEBE] flex flex-col gap-3";
+
+                card.innerHTML = `
+                    <!-- Number and Name -->
+                    <div class="flex items-start gap-3">
+                        <span class="shrink-0 w-9 h-9 rounded-full bg-[#1B4332] text-[#FAF6EE] flex items-center justify-center font-bold text-base">
+                            ${place.number}
+                        </span>
+                        <h2 class="text-xl font-bold text-[#1B4332] leading-snug pt-0.5">
+                            ${place.name[selectedLang]}
+                        </h2>
+                    </div>
+
+                    <!-- One line -->
+                    <p class="text-base text-[#2F4F3E] leading-relaxed">
+                        ${place.oneLine[selectedLang]}
+                    </p>
+
+                    <!-- Time & Cost -->
+                    <div class="pt-3 space-y-2 border-t border-[#E6DEC8] text-sm sm:text-base mt-auto">
+                        <p>
+                            <span class="font-bold text-[#1B4332]">${t.timeLabel}</span>
+                            <span class="${isClosed ? 'text-red-800 font-semibold' : (isTimeMissing ? 'text-[#5C4312] bg-[#F2E6C9] px-1.5 py-0.5 rounded' : 'text-[#2F4F3E]')}">
+                                ${timeDisplay}
+                            </span>
+                        </p>
+                        <p>
+                            <span class="font-bold text-[#1B4332]">${t.costLabel}</span>
+                            <span class="${isCostMissing ? 'text-[#5C4312] bg-[#F2E6C9] px-1.5 py-0.5 rounded' : 'text-[#2F4F3E]'}">
+                                ${costDisplay}
+                            </span>
+                        </p>
+                    </div>
+
+                    <!-- Link to the source -->
+                    <div class="pt-2">
+                        <a href="${place.source}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332] hover:text-[#40916C] underline underline-offset-4 break-all">
+                            ${t.sourceLabel}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Attach event listener for Language toggle
+        langToggleBtn.addEventListener("click", () => {
+            selectedLang = selectedLang === "en" ? "kn" : "en";
+            updateLanguageUI();
+            renderPlaces();
+        });
+
+        // Attach event listeners for Day buttons
+        dayButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedDay = btn.getAttribute("data-day");
+                updateButtonStyles(dayButtons, "data-day", selectedDay);
+                renderPlaces();
+            });
+        });
+
+        // Attach event listeners for Category buttons
+        catButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedCategory = btn.getAttribute("data-category");
+                updateButtonStyles(catButtons, "data-category", selectedCategory);
+                renderPlaces();
+            });
+        });
+
+        // Initial render
+        updateLanguageUI();
+        renderPlaces();
+    </script>
+</body>
+</html>
